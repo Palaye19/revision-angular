@@ -1,0 +1,84 @@
+<div class="patients-container">
+  <div class="patients-header">
+    <h2>Liste des Patients</h2>
+    <button class="btn-add" (click)="openAddModal()">+ Ajouter un patient</button>
+  </div>
+
+  <!-- Erreur visible hors modal -->
+  <div *ngIf="errorMessage && !showModal" class="error-message">
+    {{ errorMessage }}
+    <button (click)="loadPatients()">🔄 Réessayer</button>
+  </div>
+
+  <!-- Spinner chargement -->
+  <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+  <table class="patients-table" *ngIf="!isLoading">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Téléphone</th>
+        <th>Médecin traitant</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let patient of patients; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ patient.nom }}</td>
+        <td>{{ patient.prenom }}</td>
+        <td>{{ patient.telephone }}</td>
+        <td><span class="badge">{{ getMedecinLabel(+patient.medecin_id) }}</span></td>
+        <td class="actions">
+          <button class="btn-edit" (click)="openEditModal(patient)">✏️ Modifier</button>
+          <button class="btn-delete" (click)="deletePatient(patient.id!)">🗑️ Supprimer</button>
+        </td>
+      </tr>
+      <tr *ngIf="patients.length === 0">
+        <td colspan="6" class="empty">Aucun patient enregistré</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal Ajout / Modification -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ isEditing ? 'Modifier le patient' : 'Ajouter un patient' }}</h3>
+      <button class="modal-close" (click)="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+      <div class="form-group">
+        <label>Nom</label>
+        <input type="text" [(ngModel)]="formData.nom" placeholder="Nom du patient" />
+      </div>
+      <div class="form-group">
+        <label>Prénom</label>
+        <input type="text" [(ngModel)]="formData.prenom" placeholder="Prénom du patient" />
+      </div>
+      <div class="form-group">
+        <label>Téléphone</label>
+        <input type="tel" [(ngModel)]="formData.telephone" placeholder="Ex: 77 123 45 67" />
+      </div>
+      <div class="form-group">
+        <label>Médecin traitant</label>
+        <select [(ngModel)]="formData.medecin_id">
+          <option value="">Sélectionner un médecin</option>
+          <option *ngFor="let m of medecins" [value]="m.id">
+            {{ m.nom }} {{ m.prenom }} ({{ m.specialite }})
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="closeModal()">Annuler</button>
+      <button class="btn-save" (click)="savePatient()">
+        {{ isEditing ? 'Modifier' : 'Ajouter' }}
+      </button>
+    </div>
+  </div>
+</div>

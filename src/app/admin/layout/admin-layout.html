@@ -1,0 +1,46 @@
+<div class="dashboard-container">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🏥</span>
+        <span class="logo-text">Clinique Admin</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span>Tableau de bord</span>
+      </a>
+      <a routerLink="/medecin" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">👨‍⚕️</span>
+        <span>Médecins</span>
+      </a>
+      <a routerLink="/patients" routerLinkActive="active" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span>Patients</span>
+      </a>
+      <a href="#" class="nav-item" (click)="logout(); $event.preventDefault()">
+        <span class="nav-icon">🚪</span>
+        <span>Déconnexion</span>
+      </a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <header class="top-header">
+      <div class="header-title">
+        <h1 id="page-title"></h1>
+      </div>
+      <div class="header-actions">
+        <div class="user-info">
+          <span class="user-name">Dr. Admin</span>
+          <span class="user-avatar">👨‍⚕️</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="content-area">
+      <router-outlet></router-outlet>
+    </section>
+  </main>
+</div>
